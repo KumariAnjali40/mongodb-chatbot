@@ -1,0 +1,6 @@
+services:
+  vector-db:
+    image: qdrant/qdrant
+    ports:
+      - "7333:6333"
+      - "7334:6334"

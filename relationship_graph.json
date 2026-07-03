@@ -1,0 +1,884 @@
+[
+  {
+    "from_collection": "AgencyInvitations",
+    "from_field": "agencyId",
+    "to_model": "Agency",
+    "to_collection": "Agency",
+    "is_array": false
+  },
+  {
+    "from_collection": "AgencyInvitations",
+    "from_field": "invitedByUserId",
+    "to_model": "AgencyUser",
+    "to_collection": "AgencyUsers",
+    "is_array": false
+  },
+  {
+    "from_collection": "audits",
+    "from_field": "user",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "autopaysubscribers",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "Bookings",
+    "from_field": "ratingId",
+    "to_model": "RatingsReview",
+    "to_collection": "ratingsreviews",
+    "is_array": false
+  },
+  {
+    "from_collection": "bundles",
+    "from_field": "creatorId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "bundles",
+    "from_field": "affiliateUsers",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": true
+  },
+  {
+    "from_collection": "enrolments",
+    "from_field": "creatorId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "DailyOutBoundTeamPerformance",
+    "from_field": "memberId",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "DailyOutBoundTeamPerformance",
+    "from_field": "teamId",
+    "to_model": "IDTeams",
+    "to_collection": "idteams",
+    "is_array": false
+  },
+  {
+    "from_collection": "DailyOutBoundTeamPerformance",
+    "from_field": "teamLeadId",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "discordaudits",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "documents",
+    "from_field": "user",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "EventAttendees",
+    "from_field": "guestId",
+    "to_model": "EventGuest",
+    "to_collection": "eventguests",
+    "is_array": false
+  },
+  {
+    "from_collection": "EventAttendees",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "EventAttendees",
+    "from_field": "eventId",
+    "to_model": "Event",
+    "to_collection": "Events",
+    "is_array": false
+  },
+  {
+    "from_collection": "EventAttendees",
+    "from_field": "ratingId",
+    "to_model": "RatingsReview",
+    "to_collection": "ratingsreviews",
+    "is_array": false
+  },
+  {
+    "from_collection": "Events",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "Guests",
+    "from_field": "eventId",
+    "to_model": "Event",
+    "to_collection": "Events",
+    "is_array": false
+  },
+  {
+    "from_collection": "feedbacks",
+    "from_field": "user",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "idreviews",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "idreviews",
+    "from_field": "reviewedBy",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "idreviews",
+    "from_field": "reachedOutBy",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "idsmmleads",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "idsmmleads",
+    "from_field": "assignedTo",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "idsmmleads",
+    "from_field": "assignedBy",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "idsmmleads",
+    "from_field": "performedBy",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "IDTabPermissionRequests",
+    "from_field": "userId",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "IDTabPermissionRequests",
+    "from_field": "approvedBy",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "IDTabPermissionRequests",
+    "from_field": "rejectedBy",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "idteams",
+    "from_field": "teamHeadId",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "idteams",
+    "from_field": "teamManagerId",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "idtickets",
+    "from_field": "openedBy",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "impersonationsessions",
+    "from_field": "adminUserId",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "impersonationsessions",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "ReferrerAnalytics",
+    "from_field": "referrerId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "LeadAssignments",
+    "from_field": "platformPartnerId",
+    "to_model": "PlatformPartner",
+    "to_collection": "PlatformPartners",
+    "is_array": false
+  },
+  {
+    "from_collection": "LeadAssignments",
+    "from_field": "assignedTeam",
+    "to_model": "IDTeams",
+    "to_collection": "idteams",
+    "is_array": false
+  },
+  {
+    "from_collection": "LeadAssignments",
+    "from_field": "assignedMember",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "LeadAssignments",
+    "from_field": "approvedBy",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "LeadForm",
+    "from_field": "creatorId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "LeadForm",
+    "from_field": "templateId",
+    "to_model": "LeadFormTemplate",
+    "to_collection": "LeadFormTemplate",
+    "is_array": false
+  },
+  {
+    "from_collection": "LeadFormTemplate",
+    "from_field": "creatorId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "LeadFormTemplate",
+    "from_field": "leadFormId",
+    "to_model": "LeadForm",
+    "to_collection": "LeadForm",
+    "is_array": false
+  },
+  {
+    "from_collection": "LeadFormTemplateUser",
+    "from_field": "templateId",
+    "to_model": "LeadFormTemplate",
+    "to_collection": "LeadFormTemplate",
+    "is_array": false
+  },
+  {
+    "from_collection": "LeadFormTemplateUser",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "LeadFormTemplateUser",
+    "from_field": "leadFormId",
+    "to_model": "LeadForm",
+    "to_collection": "LeadForm",
+    "is_array": false
+  },
+  {
+    "from_collection": "marketplacepaymentitems",
+    "from_field": "memoId",
+    "to_model": "Memo",
+    "to_collection": "memos",
+    "is_array": false
+  },
+  {
+    "from_collection": "maskedlinks",
+    "from_field": "creatorId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "messages",
+    "from_field": "sender",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "messages",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "messages",
+    "from_field": "discussionId",
+    "to_model": "Discussion",
+    "to_collection": "Discussion",
+    "is_array": false
+  },
+  {
+    "from_collection": "affiliatesalessummarys",
+    "from_field": "creatorId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "affiliationcodeversionlabels",
+    "from_field": "affiliateRef",
+    "to_model": "AffiliateAssociation",
+    "to_collection": "affiliateassociations",
+    "is_array": false
+  },
+  {
+    "from_collection": "Conversions",
+    "from_field": "usedBy",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "Conversions",
+    "from_field": "referredBy",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "memos",
+    "from_field": "buyerId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "memos",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "memos",
+    "from_field": "receiverId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "memos",
+    "from_field": "superReferrerId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "memos",
+    "from_field": "orderId",
+    "to_model": "orders",
+    "to_collection": "orders",
+    "is_array": false
+  },
+  {
+    "from_collection": "memos",
+    "from_field": "payments",
+    "to_model": "paymentitems",
+    "to_collection": "paymentitems",
+    "is_array": true
+  },
+  {
+    "from_collection": "paymentitems",
+    "from_field": "memo",
+    "to_model": "Memo",
+    "to_collection": "memos",
+    "is_array": false
+  },
+  {
+    "from_collection": "wallets",
+    "from_field": "user",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "wallets",
+    "from_field": "voucherId",
+    "to_model": "Voucher",
+    "to_collection": "vouchers",
+    "is_array": false
+  },
+  {
+    "from_collection": "orders",
+    "from_field": "user",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "orders",
+    "from_field": "bookingId",
+    "to_model": "Booking",
+    "to_collection": "Bookings",
+    "is_array": false
+  },
+  {
+    "from_collection": "orders",
+    "from_field": "receiverId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "PADoc",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "PartnerTags",
+    "from_field": "partnerId",
+    "to_model": "PlatformPartner",
+    "to_collection": "PlatformPartners",
+    "is_array": false
+  },
+  {
+    "from_collection": "PartnerTags",
+    "from_field": "taggedBy",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "PartnerTags",
+    "from_field": "taggedTo",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "PartnerTags",
+    "from_field": "teamId",
+    "to_model": "IDTeams",
+    "to_collection": "idteams",
+    "is_array": false
+  },
+  {
+    "from_collection": "PartnerVideos",
+    "from_field": "partnerId",
+    "to_model": "PlatformPartner",
+    "to_collection": "PlatformPartners",
+    "is_array": false
+  },
+  {
+    "from_collection": "PartnerVideos",
+    "from_field": "createdBy",
+    "to_model": "IDUser",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "PartnerVideos",
+    "from_field": "updatedBy",
+    "to_model": "IDUser",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "payouts",
+    "from_field": "user",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "PlatformPartners",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "PlatformPartners",
+    "from_field": "teamId",
+    "to_model": "IDTeams",
+    "to_collection": "idteams",
+    "is_array": false
+  },
+  {
+    "from_collection": "PlatformPartners",
+    "from_field": "createdBy",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "PlatformPartners",
+    "from_field": "memberId",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "PlatformPartners",
+    "from_field": "changedBy",
+    "to_model": "IDUsers",
+    "to_collection": "idusers",
+    "is_array": false
+  },
+  {
+    "from_collection": "PlatformPartnerLeads",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "bankaccounts",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "blocks",
+    "from_field": "creator",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "blocks",
+    "from_field": "eventId",
+    "to_model": "Events",
+    "to_collection": "events",
+    "is_array": false
+  },
+  {
+    "from_collection": "blocks",
+    "from_field": "id",
+    "to_model": "IntegratedGroup",
+    "to_collection": "integratedgroups",
+    "is_array": false
+  },
+  {
+    "from_collection": "blocks",
+    "from_field": "communityId",
+    "to_model": "ChatGroup",
+    "to_collection": "ChatGroups",
+    "is_array": false
+  },
+  {
+    "from_collection": "blocks",
+    "from_field": "paymentPageId",
+    "to_model": "PaymentPage",
+    "to_collection": "paymentpages",
+    "is_array": false
+  },
+  {
+    "from_collection": "blocks",
+    "from_field": "lockedContentId",
+    "to_model": "PremiumService",
+    "to_collection": "premiumservices",
+    "is_array": false
+  },
+  {
+    "from_collection": "blocks",
+    "from_field": "affiliateProductId",
+    "to_model": "AffiliateProducts",
+    "to_collection": "affiliateproducts",
+    "is_array": false
+  },
+  {
+    "from_collection": "blocks",
+    "from_field": "id",
+    "to_model": "OneOnOneSession",
+    "to_collection": "OneOnOneSession",
+    "is_array": false
+  },
+  {
+    "from_collection": "blocks",
+    "from_field": "id",
+    "to_model": "MaskedLink",
+    "to_collection": "maskedlinks",
+    "is_array": false
+  },
+  {
+    "from_collection": "blocks",
+    "from_field": "id",
+    "to_model": "SuperLinks",
+    "to_collection": "superlinks",
+    "is_array": false
+  },
+  {
+    "from_collection": "blocks",
+    "from_field": "_id",
+    "to_model": "LeadForm",
+    "to_collection": "LeadForm",
+    "is_array": false
+  },
+  {
+    "from_collection": "profiles",
+    "from_field": "user",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "profiles",
+    "from_field": "referredBy",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "profiles",
+    "from_field": "blockId",
+    "to_model": "blocks",
+    "to_collection": "blocks",
+    "is_array": false
+  },
+  {
+    "from_collection": "profiles",
+    "from_field": "blocks",
+    "to_model": "blocks",
+    "to_collection": "blocks",
+    "is_array": true
+  },
+  {
+    "from_collection": "profileupdationlogs",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "Themes",
+    "from_field": "creator",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "useraudits",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "weekelyReferralLeaderBoards",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "QASubmissions",
+    "from_field": "qaId",
+    "to_model": "QuizAssignment",
+    "to_collection": "QuizAssignments",
+    "is_array": false
+  },
+  {
+    "from_collection": "QASubmissions",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "QASubmissions",
+    "from_field": "questionId",
+    "to_model": "Question",
+    "to_collection": "Questions",
+    "is_array": false
+  },
+  {
+    "from_collection": "Questions",
+    "from_field": "quizId",
+    "to_model": "QuizAssignment",
+    "to_collection": "QuizAssignments",
+    "is_array": false
+  },
+  {
+    "from_collection": "QuizAssignments",
+    "from_field": "creatorId",
+    "to_model": "Creator",
+    "to_collection": "creators",
+    "is_array": false
+  },
+  {
+    "from_collection": "ratingsreviews",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "Reports",
+    "from_field": "reportedUser",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "Reports",
+    "from_field": "reportedChannel",
+    "to_model": "ChatGroup",
+    "to_collection": "ChatGroups",
+    "is_array": false
+  },
+  {
+    "from_collection": "Reports",
+    "from_field": "reportedMessage",
+    "to_model": "Message",
+    "to_collection": "messages",
+    "is_array": false
+  },
+  {
+    "from_collection": "Reports",
+    "from_field": "reportedBy",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "saasabandonedcarts",
+    "from_field": "buyerId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "saasabandonedcarts",
+    "from_field": "creatorId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "saasabandonedcarts",
+    "from_field": "memoId",
+    "to_model": "Memo",
+    "to_collection": "memos",
+    "is_array": false
+  },
+  {
+    "from_collection": "saasabandonedcarts",
+    "from_field": "assignedPoc",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "saasabandonedcarts",
+    "from_field": "referralUserId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "cosmosubscribers",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "cosmosubscribers",
+    "from_field": "CosmoPlanId",
+    "to_model": "CosmoPlans",
+    "to_collection": "cosmoplans",
+    "is_array": false
+  },
+  {
+    "from_collection": "Session",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "SuperCoins",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "UserActivityEvents",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "UserAppSettings",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "Users",
+    "from_field": "userId",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  },
+  {
+    "from_collection": "Users",
+    "from_field": "sebiBadge",
+    "to_model": "User",
+    "to_collection": "Users",
+    "is_array": false
+  }
+]

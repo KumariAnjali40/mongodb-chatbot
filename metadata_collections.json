@@ -1,0 +1,1052 @@
+[
+  {
+    "collection": "AcquiredLocks",
+    "file": "models/AcquiredLocks.js",
+    "description": "Tracks acquired locks with timestamps and session details",
+    "fields": ["date", "startTime", "endTime", "creatorId", "sessionId", "acquirerUuid", "lockAcquiredAt"]
+  },
+  {
+    "collection": "Activity",
+    "file": "models/Activities.js",
+    "description": "User activity tracking with metadata and location info",
+    "fields": ["userId", "activityType", "metadata", "referrer", "source", "location"]
+  },
+  {
+    "collection": "Admin",
+    "file": "models/AdminModel.js",
+    "description": "Admin user accounts with login tracking",
+    "fields": ["username", "password", "activeLogins"]
+  },
+  {
+    "collection": "AllowedDomain",
+    "file": "models/AllowedDomain.js",
+    "description": "Whitelisted email domains allowed for signup",
+    "fields": ["domain", "reason", "addedBy", "isActive"]
+  },
+  {
+    "collection": "Association",
+    "file": "models/Associations.js",
+    "description": "Links between chat groups and courses with integrations",
+    "fields": ["cosmofeedChatGroupId", "creatorId", "courseId", "groupIntegration"]
+  },
+  {
+    "collection": "Audience",
+    "file": "models/Audience.js",
+    "description": "Detailed audience/customer data for creators with purchase history and segments",
+    "fields": ["userId", "creatorId", "unfollowFeedback", "segmentations", "email", "phonenumber", "username", "customername", "firstPurchaseDate", "lastPurchaseDate", "totalSpending", "totalPurchasedCount", "totalRefundsCount", "totalActiveSubscriptions", "productTypes", "campaigns", "mediums", "sources", "referrers", "countries", "cities", "categories", "telegramIntegratedGroups", "discordIntegratedGroups", "superProfileBlocks", "oneOnOne", "communities", "premiumServices", "events", "bundles", "courses", "paymentPages", "individualProductPurchases", "subscriptionPlans", "eventTickets", "oneOnOneBookings", "ppProducts", "orderBumpPurchased", "lastActiveOn", "followedOn", "followUpdatedOn", "notBackfilled", "customDetails", "segmentIds"]
+  },
+  {
+    "collection": "Audit",
+    "file": "models/Audits.js",
+    "description": "Generic audit logs for document changes",
+    "fields": ["documentId", "documentType", "identifier", "data", "user"]
+  },
+  {
+    "collection": "AutoDM",
+    "file": "models/AutoDM.js",
+    "description": "Auto-DM campaigns with keywords, follow checks, and CTAs",
+    "fields": ["creatorId", "contentType", "contentUrl", "contentPermalink", "isContentSpecific", "contentId", "instagramUserId", "replyIn", "messageTexts", "commentTexts", "contentTitle", "status", "lastUpdatedAt", "ctaDetails", "keywords", "followCheckConfig", "emailCollectionConfig", "title", "nextPostScheduleStatus", "automationId", "followupMessageConfig", "openingMessage", "dmType", "media", "cardDetails", "hasVariables"]
+  },
+  {
+    "collection": "AutoDMWorkflow",
+    "file": "models/AutoDMWorkflow.js",
+    "description": "Workflow instances for auto-DM execution",
+    "fields": ["creatorId", "autoDmId", "contentType", "isContentSpecific", "contentId", "userInstagramId", "creatorInstagramId", "flowType", "retryCount", "isActive", "verdict", "expireAt"]
+  },
+  {
+    "collection": "AutoEmail",
+    "file": "models/AutoEmail.js",
+    "description": "Email automation rules tied to products",
+    "fields": ["productId", "creatorId", "productType", "automationStatus", "automationLimit", "automations"]
+  },
+  {
+    "collection": "AutoEmailRecord",
+    "file": "models/AutoEmailRecord.js",
+    "description": "Email delivery records for automation executions",
+    "fields": ["userId", "creatorId", "automationId", "templateId", "email", "conditionDetails", "matchedConditionValues", "status", "emailStatus", "runAt", "sentAt"]
+  },
+  {
+    "collection": "BlockedDomain",
+    "file": "models/BlockedDomain.js",
+    "description": "Blacklisted email domains to prevent signup",
+    "fields": ["domain", "reason", "source", "signupCount", "isActive", "blockedAt"]
+  },
+  {
+    "collection": "Booking",
+    "file": "models/Booking.js",
+    "description": "One-on-one session bookings with schedule and session details",
+    "fields": ["sessionId", "userId", "creatorId", "sessions", "timeFormat", "timeZone", "creatorTimeZone", "recurring", "answers", "sourceProduct", "isGifted", "rescheduleRequestId", "giftCardImage", "receiverDetails", "senderDetails", "sessionData", "activities", "transactionId", "addon", "optedRecordings"]
+  },
+  {
+    "collection": "BumpOffer",
+    "file": "models/BumpOffer.js",
+    "description": "Order bump offers with pricing and content shown at checkout",
+    "fields": ["title", "genre", "description", "cover", "cta", "lc", "price", "discountedPrice", "hasDiscountedPrice", "creatorId", "totalSalesCount", "totalAmountEarned", "status"]
+  },
+  {
+    "collection": "Bundle",
+    "file": "models/Bundle.js",
+    "description": "Product bundles combining multiple products for sale",
+    "fields": ["title", "description", "photo", "previewVideo", "productType", "isHomogenous", "affiliateEnabled", "creatorId", "affiliateStake", "isPurchaseRequired", "purchaseAffiliateStake", "genres", "gstRequired", "platformFee", "discounts", "products", "cost", "faqs", "affiliateUsers"]
+  },
+  {
+    "collection": "CachedAutoDM",
+    "file": "models/CachedAutoDM.js",
+    "description": "Cached auto-DM data for performance optimization",
+    "fields": ["creatorId", "contentType", "contentUrl", "contentPermalink", "isContentSpecific", "contentId", "instagramUserId", "replyIn", "messageTexts", "commentTexts", "contentTitle", "status", "lastUpdatedAt", "ctaDetails", "keywords", "followCheckConfig", "emailCollectionConfig", "title", "nextPostScheduleStatus", "automationId", "followupMessageConfig", "openingMessage", "dmType", "media", "cardDetails", "hasVariables"]
+  },
+  {
+    "collection": "CachedUserIgSettings",
+    "file": "models/CachedUserIgSetting.js",
+    "description": "Cached Instagram user settings and access tokens",
+    "fields": ["creatorId", "instagramUsername", "instagramUserId", "accessToken", "lastCommentReplyTime", "lastSpamReportTime", "isSpamCoolDownThrottled", "sentEmailForDisabledInstaDMAccess", "sentEmailForInstagramDisconnected", "isOnFreePlan", "isGlobalCreator", "authFlow", "pageAccessToken"]
+  },
+  {
+    "collection": "Campaign",
+    "file": "models/Campaigns.js",
+    "description": "Email campaign management with templates and audience segments",
+    "fields": ["campaignName", "campaignId", "status", "creatorId", "recipients", "segmentIds", "defaultVariables", "recipientsCsvDetails", "templateId", "variables", "lastRunStartedAt", "lastRunCompletedAt", "schedule"]
+  },
+  {
+    "collection": "ChatGroup",
+    "file": "models/ChatGroup.js",
+    "description": "Community chat groups with pricing, members and subscription plans",
+    "fields": ["Name", "Description", "GroupType", "freeOrPaid", "freeCode", "roomType", "eventId", "sessionId", "contentHostingId", "affiliateEnabled", "affiliateAssosciationCreated", "productType", "GroupCapacity", "genre", "meetingLink", "communityReferralJoined", "visibility", "invitationCodes", "lastMessage", "SubscriptionFees", "GroupPicture", "rules", "SuperAdmin", "creatorId", "Admins", "Subscribers", "deletedFor", "chatHistory", "totalAmountEarned", "upvoteCount", "trending", "upvotedUsers", "memberVisibility", "hideSubscriberCount", "subscriptionPlans", "gstRequired", "tradingViewIdRequired", "gstItemName", "platformFee", "deductFromCreator", "subscribersCount", "totalSalesCount", "pinned", "extendAvailable", "connectedGroupIds", "discounts", "heading", "enableDiscussion", "searchDocCreated", "showTotal", "joiningAmount", "referralDrilling", "recommendationNumber", "courseId", "flagged", "paymentPageId", "flagLevel", "status", "selling"]
+  },
+  {
+    "collection": "ChatRoom",
+    "file": "models/ChatRooms.js",
+    "description": "One-to-one chat rooms between users",
+    "fields": ["userIds", "lastMessage", "userDetails", "openForWork", "meetingLink", "blockedUsers", "roomType", "deletedFor"]
+  },
+  {
+    "collection": "CollectionIndexes",
+    "file": "models/CollectionIndexes.js",
+    "description": "Tracks database collection indexes",
+    "fields": ["collectionName", "indexes"]
+  },
+  {
+    "collection": "ContentCollection",
+    "file": "models/ContentCollection.js",
+    "description": "Courses and learning content with modules, lessons and enrollments",
+    "fields": ["creatorId", "creatorDisplayName", "creatorUsername", "isBundled", "bundleId", "individualSaleEnabled", "creatorProfilePic", "creatorTagline", "photo", "title", "whyYourCourse", "searchDocCreated", "isCosmofeedOfficial", "affiliateEnabled", "affiliateAssosciationCreated", "category", "topics", "lang", "details", "cost", "coupons", "chapters", "draftEntities", "enrollments", "totalSalesCount", "enrolledUsers", "mentors", "status", "selling", "totalAmountEarned", "gstRequired", "gstItemName", "tradingViewIdRequired", "deductFromCreator", "platformFee", "telegramGroupId", "telegramUsernameRequired", "subscriptionPeriodType", "recommendationNumber", "flagged", "flagLevel", "inputFields", "aboutMe", "testimonials", "enableHighlights", "gallery", "modules", "tandc", "thankYouNote", "redirectionLink", "policies", "addOnSale", "bumpOffer", "liveClass", "currentCreationStep", "publicUrl", "oldPublicUrls", "checkoutExperience", "internationalPricingIndex", "certificate", "isTaxEnabled", "externalTrackingIds", "communities", "contentVisibilityLevel", "automationId", "theme", "themeStyle", "ctaText"]
+  },
+  {
+    "collection": "CosmoAddOn",
+    "file": "models/CosmoAddOn.js",
+    "description": "Platform add-on products like Zoom licenses and Super Coins",
+    "fields": ["addonType", "status", "name", "priceType", "pricing", "globalPricing", "discounts"]
+  },
+  {
+    "collection": "CosmoAddOnSubscribers",
+    "file": "models/CosmoAddOnSubscribers.js",
+    "description": "User subscriptions to platform add-ons",
+    "fields": ["userId", "addonId", "addonType", "subscriptionRenewedAt", "subscriptionExpiredAt", "status", "memoId", "metadata"]
+  },
+  {
+    "collection": "CosmoSettings",
+    "file": "models/CosmoSettings.js",
+    "description": "Global platform configuration and invoicing settings",
+    "fields": ["name", "companyInvoiceAddress", "pfTransactionLastInvoiceNumber", "pfTransactionLastInvoiceNumberFy", "tpcLastInvoiceNumber", "tpcLastInvoiceNumberFy", "companyEmail", "companyPhone", "comapnyGSTIN", "comapnyPAN", "gstRegLastInvoiceNumber", "unregLastInvoiceNumber", "paypal", "taxProGsp"]
+  },
+  {
+    "collection": "CustomPage",
+    "file": "models/CustomPage.js",
+    "description": "Custom landing and form pages created by users",
+    "fields": ["creatorId", "title", "instructions", "description", "status", "genre", "coverUrl", "info", "buttonText", "formTitle", "formInfo", "submitButtonText", "briefDesc", "coverImage", "themeType", "inputFields", "spreadsheetId", "spreadsheetTab", "templateName", "flagged", "views", "publicUrl", "oldPublicUrls", "googleAnalyticsId", "pixelId", "seo"]
+  },
+  {
+    "collection": "DailyOutBoundTeamPerformance",
+    "file": "models/DailyOutBoundTeamPerformance.js",
+    "description": "Daily performance metrics for outbound sales teams",
+    "fields": ["date", "memberId", "teamId", "teamLeadId", "teamName", "metrics", "targets"]
+  },
+  {
+    "collection": "DailyOutBoundTeamPerformanceDetails",
+    "file": "models/DailyOutBoundTeamPerformanceDetails.js",
+    "description": "Detailed performance event logs for outbound team members",
+    "fields": ["memberId", "teamId", "teamLeadId", "teamName", "recordType", "videoId", "videoStatus", "isPaid", "amount", "partnerId", "previousStage", "updatedStage", "newPartnerData", "auditLogId"]
+  },
+  {
+    "collection": "DailyRatingsAnalytics",
+    "file": "models/DailyRatingsAnalytics.js",
+    "description": "Daily aggregated ratings analytics for products",
+    "fields": ["productType", "productId", "startTime", "endTime", "ratings", "totalRatingsSubmitted", "impressions"]
+  },
+  {
+    "collection": "DigioAudits",
+    "file": "models/DigioAudits.js",
+    "description": "Digital e-sign audit logs via Digio",
+    "fields": ["creatorId", "userId", "productId", "isDigioDocumentCreated", "isDigioDocumentSigned", "digioDocumentId", "digioDocumentSigningAccessToken", "identifier", "digioTemplateId", "documentVariables", "pricingConfig", "signatureType", "isDigioDocExpired", "signedDocumentUrl", "productType"]
+  },
+  {
+    "collection": "DiscordAudit",
+    "file": "models/DiscordAudits.js",
+    "description": "Discord integration audit logs",
+    "fields": ["documentId", "documentType", "identifier", "data", "userId"]
+  },
+  {
+    "collection": "Discussion",
+    "file": "models/DiscussionModel.js",
+    "description": "Discussion threads linked to messages",
+    "fields": ["messageId", "groupId", "createdBy", "commentsCount"]
+  },
+  {
+    "collection": "Document",
+    "file": "models/Document.js",
+    "description": "User-uploaded documents",
+    "fields": ["documentType", "file", "user"]
+  },
+  {
+    "collection": "Event",
+    "file": "models/Events.js",
+    "description": "Webinar and event products with sessions, tickets and attendees",
+    "fields": ["creatorId", "creatorDisplayName", "creatorUsername", "creatorProfilePic", "creatorTagline", "type", "status", "genre", "affiliateEnabled", "affiliateAssosciationCreated", "pricing", "postPurchase", "zoomDetails", "gmeetLink", "otherPlatformLink", "date", "views", "rules", "startTime", "duration", "startTimeParam", "endTimeParam", "costingType", "slotName", "Details", "image", "attendeesCount", "totalSalesCount", "attendees", "platformFee", "deductFromCreator", "flagged", "bannerVideo", "targetAudience", "mentorDetails", "highlights", "benefits", "testimonials", "isSpecialEvent", "deliverables", "slug", "isTicketingEnabled", "venue", "isActive"]
+  },
+  {
+    "collection": "ExclusiveResource",
+    "file": "models/ExclusiveResource.js",
+    "description": "Exclusive downloadable resources",
+    "fields": ["documentType", "data"]
+  },
+  {
+    "collection": "ExternalLink",
+    "file": "models/ExternalLink.js",
+    "description": "External links embedded in user profiles",
+    "fields": ["linkType", "enabled", "content"]
+  },
+  {
+    "collection": "Feedback",
+    "file": "models/Feedback.js",
+    "description": "User feedback and survey responses",
+    "fields": ["user", "feedback", "feedbackType"]
+  },
+  {
+    "collection": "IDUserAppSettings",
+    "file": "models/IDUserAppSettingsSchema.js",
+    "description": "Internal dashboard user tab access permissions",
+    "fields": ["userId", "tabs"]
+  },
+  {
+    "collection": "IntegratedGroup",
+    "file": "models/IntegratedGroups.js",
+    "description": "Telegram, Discord and WhatsApp groups integrated with the platform",
+    "fields": ["groupName", "groupDescription", "groupType", "creatorId", "groupId", "status", "discordServerName", "isPremiumServiceActivated", "subscriptionPlans", "defaultClientRoleId", "gstRequired", "tradingViewIdRequired", "gstItemName", "gstState", "searchDocCreated", "connectedGroupIds", "platformFee", "deductFromCreator", "subscribersCount", "totalSalesCount", "extendAvailable", "totalAmountEarned", "GroupCapacity", "genre", "groupPicture", "rules", "redirectTo", "affiliateStake", "affiliateEnabled", "isPurchaseRequired", "selling", "publicURL", "oldPublicUrls", "urlUpdationTimes", "discounts", "faqs", "supportDetails", "telegramUsernameRequired", "freeCode", "freeTrial", "hideRules", "courseId", "courseAccessEnabled", "offerings", "showPdfIcon", "flagged", "meetingId", "meetingPasscode", "loginNeeded", "directPayment", "dummyE", "enableInvoice", "plansFilled", "registrationQuestionsPostPayment", "inputFields", "flagLevel", "webhook", "tracking", "manualTasks", "tandc", "stopReminder", "disableCosmofeedBranding", "thankYouNote", "redirectionLink", "isTaxEnabled", "sebiBadge", "marketplaceAdminId", "automationId", "eSignConfig", "panVerificationEnabled", "showPriceWithGST"]
+  },
+  {
+    "collection": "IntegratedWebhooksLogs",
+    "file": "models/IntegratedWebhookLogs.js",
+    "description": "Webhook delivery logs for integrations",
+    "fields": ["webhookId", "webhookUrl", "identifier", "payload", "userId", "eventType", "status", "response", "webhookType"]
+  },
+  {
+    "collection": "Invite",
+    "file": "models/Invites.js",
+    "description": "Invitation links for groups and events",
+    "fields": ["senderId", "used", "email", "phoneNumber", "invitationCode", "invitationType", "category", "documentId", "message", "linkExpirationDate", "trialDays"]
+  },
+  {
+    "collection": "Invoice",
+    "file": "models/Invoices.js",
+    "description": "Platform invoices generated for creators",
+    "fields": ["memoId", "userId", "month", "data", "invoiceLocation", "invoiceTemplateVersion", "eInvoiceStatus", "eInvoiceData", "for", "serviceChargeAmounts", "addedIdToMemos"]
+  },
+  {
+    "collection": "LeadAssignment",
+    "file": "models/LeadAssignment.js",
+    "description": "Assignment of platform partner leads to team members",
+    "fields": ["platformPartnerId", "assignedTeam", "assignedMember", "approvalStatus", "approvedBy", "approvalReason", "status", "assignedAt"]
+  },
+  {
+    "collection": "LeadForm",
+    "file": "models/LeadForm.js",
+    "description": "Lead magnet forms for giveaways or basic lead capture",
+    "fields": ["creatorId", "status", "title", "leadFormType", "thumbnail", "description", "ctaText", "uploadedFiles", "redirectUrl", "registrationQuestions", "totalResponses", "automationId", "templateId", "postSubmissionMessage"]
+  },
+  {
+    "collection": "LeadFormTemplate",
+    "file": "models/LeadFormTemplate.js",
+    "description": "Reusable templates for lead forms",
+    "fields": ["templateCode", "creatorId", "templateEnabled", "usageCount", "themeType", "themeStyle", "leadFormId"]
+  },
+  {
+    "collection": "LeadFormTemplateUser",
+    "file": "models/LeadFormTemplateUser.js",
+    "description": "Tracks which users used which lead form templates",
+    "fields": ["templateId", "userId", "leadFormId"]
+  },
+  {
+    "collection": "LinkedGroup",
+    "file": "models/LinkedGroups.js",
+    "description": "External groups linked in super profiles",
+    "fields": ["name", "description", "genre", "groupType", "cost", "platform", "groupLink", "coverPicture", "displayPicture", "userId", "upvoteCount", "upvotedUsers"]
+  },
+  {
+    "collection": "MaskedLink",
+    "file": "models/MaskedLink.js",
+    "description": "Masked/tracked links for affiliate URLs",
+    "fields": ["linkCode", "isAvailable", "creatorId", "originalLink"]
+  },
+  {
+    "collection": "Message",
+    "file": "models/MessageModel.js",
+    "description": "Chat messages in groups and chatrooms",
+    "fields": ["userDetails", "chatroomId", "messageType", "messageSource", "joiningLink", "contentType", "openForWork", "openForWorkStatus", "scheduleStartTime", "scheduleEndTime", "scheduleDuration", "pinned", "originalFilename", "mediaText", "OriginalFileType", "messageText", "paymentAmount", "paymentDeclined", "paymentType", "starsAwarded", "stars", "otherTypeActivity", "answers", "options", "multipleAnswers", "botPath", "readBy", "readByLength", "visibleToUserIds", "repliedOver", "reactionsOption", "reactions", "description", "questions", "submittedByUsers", "publishTime", "expirationTime", "discussionId", "isDiscussionResponse", "isPremium", "premiumCost", "unlockedByUserIds", "deletedFor", "heading", "showAfterExpiry", "platformFee", "deductFromCreator", "premiumServiceId", "flaggedByUsers"]
+  },
+  {
+    "collection": "MetaWebhookAudits",
+    "file": "models/MetaWebhookAudits.js",
+    "description": "Meta (Facebook/Instagram) webhook audit logs",
+    "fields": ["identifier", "data", "userId"]
+  },
+  {
+    "collection": "newFeatures",
+    "file": "models/NewFeatureModel.js",
+    "description": "New feature announcements shown to users",
+    "fields": ["title", "description", "route", "features", "credits"]
+  },
+  {
+    "collection": "NudgeAnalytics",
+    "file": "models/NudgeAnalytics.js",
+    "description": "Analytics for user nudges and engagement campaigns",
+    "fields": ["date", "india", "global"]
+  },
+  {
+    "collection": "Offer",
+    "file": "models/Offer.js",
+    "description": "Discount offer codes for products",
+    "fields": ["discountCode", "percentage", "amountLimit", "expiration", "documentSpecific", "documentId", "documentType", "usedByIds"]
+  },
+  {
+    "collection": "OneOnOneSchedule",
+    "file": "models/OneOnOneSchedule.js",
+    "description": "Scheduling availability configuration for 1-on-1 sessions",
+    "fields": ["name", "creatorId", "timezone", "days", "dateOverrides", "isDefault", "status", "blockedDates", "blockedDatesRange"]
+  },
+  {
+    "collection": "OneOnOneSession",
+    "file": "models/OneOnOneSession.js",
+    "description": "1-on-1 consultation session offerings with pricing and availability",
+    "fields": ["title", "thumbnail", "creatorId", "deductFromCreator", "platformFee", "duration", "getDurationFromBooker", "availableDurations", "shortDescription", "description", "locations", "schedule", "recurring", "priceType", "price", "minPrice", "suggestedPrice", "hasDiscountedPrice", "discountedPrice", "requiresConfirmation", "limitBookingFrequency", "bufferTime", "minimumNoticePeriod", "slotsInterval", "bookingPeriod", "requiresAttendeeEmailVerification", "inputFields", "tandc", "policies", "postBookingVideo", "postPurchaseMessage", "cover", "sessionCategory", "externalTrackingIds", "gstRequired", "totalAmountEarned", "contact", "flagLevel", "status", "internationalPricingIndex", "testimonials", "order", "isTaxEnabled", "automationId"]
+  },
+  {
+    "collection": "OneOnOneSettings",
+    "file": "models/OneOnOneSettings.js",
+    "description": "Global settings and branding for 1-on-1 session pages",
+    "fields": ["userId", "googleMeetEnabled", "defaultMeetingApp", "connectedCalendars", "writeIntoCalendarId", "emailToCustomers", "reviewsAndRatings", "coursePageSessionToggle", "timezone", "currency", "cosmofeedBrandingEnable", "layoutType", "themeType", "brandColor", "customMeetingUrl", "category", "description", "locations", "setup", "name", "tagline", "bio", "image", "video", "bookingsLastSeen", "activity", "spotlight", "bgStyle", "bgColor", "faqs", "socialLinks", "aboutMe", "discounts", "sessionRecordings", "giftSessionEnabled", "isEmailVerified", "bookingsLastViewedAt", "internationalPricingEnabled", "sessionCategories", "lastExportDate", "metaImage"]
+  },
+  {
+    "collection": "Order",
+    "file": "models/Order.js",
+    "description": "Payment orders from transactions with status and payout info",
+    "fields": ["withdrawable", "orderId", "user", "amount", "payoutAmount", "paymentId", "bookingId", "transferId", "receiptId", "name", "description", "paymentStatus", "paid", "paymentReleaseDate", "receiverId", "documentType", "documentId", "bookingData", "transferProcessed", "discountApplied", "isDisputeDeducted", "memoId", "reversalStatus"]
+  },
+  {
+    "collection": "Otp",
+    "file": "models/Otp.js",
+    "description": "One-time passwords for user verification",
+    "fields": ["Email", "OTP", "MobileNumber", "whatsappOTP", "ip", "isUsed", "usedAt"]
+  },
+  {
+    "collection": "PADoc",
+    "file": "models/PADoc.js",
+    "description": "Payment aggregator documents for users",
+    "fields": ["userId", "isResolved", "productId", "productType"]
+  },
+  {
+    "collection": "PANVerificationAudits",
+    "file": "models/PANVerificationAudits.js",
+    "description": "PAN card verification audit trail",
+    "fields": ["userId", "creatorId", "productId", "panNumber", "panVerificationResponse", "name", "panVerificationStatus", "tryCount", "isLimitOverrideEnabled"]
+  },
+  {
+    "collection": "PartnerTag",
+    "file": "models/PartnerTag.js",
+    "description": "Tags and mentions on platform partners",
+    "fields": ["partnerId", "taggedBy", "taggedTo", "teamId", "comment", "reply", "isSeen"]
+  },
+  {
+    "collection": "PartnerVideos",
+    "file": "models/PartnerVideos.js",
+    "description": "Videos associated with platform partners",
+    "fields": ["partnerId", "createdBy", "updatedBy", "title", "isPaid", "amount", "videoType", "videoLink", "videoStatus", "expectedVideoTime", "postedDate", "date"]
+  },
+  {
+    "collection": "paymentPage",
+    "file": "models/PaymentPage.js",
+    "description": "Payment pages for selling digital and physical products",
+    "fields": ["title", "genre", "description", "media", "cta", "quantity", "soldQuantity", "showSales", "priceType", "price", "currency", "minPrice", "maxPrice", "discounts", "inputFields", "enableShippingInfo", "customSuccessMessage", "redirectSuccessURL", "gstRequired", "expiryDate", "tAc", "enableSocial", "tandc", "tracking", "goalTracker", "enableGoalTracker", "backgroundColor", "selling", "creatorId", "deductFromCreator", "platformFee", "amountEarned", "paymentCount", "totalSalesCount", "enableCommunity", "existingCommunity", "groupId", "eightyG", "slug", "webhook", "lc", "queryParams", "contact", "theme", "template", "externalTrackingIds", "flagLevel", "mode", "products", "status", "currentCreationStep", "faqs", "testimonials", "socialLinks", "bumpOffer", "rejectionReason", "contentModeration", "showPriceWithGST", "isTaxEnabled", "automationId", "gallery", "addOnSale", "themeStyle", "checkoutExperience", "postPurchaseBehaivour", "privacyPolicy", "oldPublicUrls", "aboutMe", "internationalPricingEnabled", "eSignConfig", "skipInvoiceNumberIncrement"]
+  },
+  {
+    "collection": "paymentPageUser",
+    "file": "models/PaymentPageuser.js",
+    "description": "User purchases from payment pages",
+    "fields": ["userId", "pageId", "purchasedProducts", "inputFields"]
+  },
+  {
+    "collection": "PaymentSetting",
+    "file": "models/PaymentSettingModel.js",
+    "description": "Payment gateway integrations configured by users",
+    "fields": ["userId", "activeId", "paymentGatewayIntegrations"]
+  },
+  {
+    "collection": "Payout",
+    "file": "models/Payouts.js",
+    "description": "Payout records for creator withdrawals",
+    "fields": ["user", "amount", "transferId", "description", "status", "setlmintTime", "otherEarning", "location", "converted", "memoId"]
+  },
+  {
+    "collection": "physicalProduct",
+    "file": "models/PhysicalProducts.js",
+    "description": "Physical products catalog with vendor and pricing info",
+    "fields": ["productId", "vendor", "productName", "variantName", "productLink", "variantMRP", "variantPrice", "image", "transferPrice", "cosmoPrice", "deductFromCreator", "platformFee"]
+  },
+  {
+    "collection": "PlatformPartner",
+    "file": "models/PlatformPartner.js",
+    "description": "Platform partner and global creator profiles with team assignments",
+    "fields": ["userId", "isGlobalCreator", "status", "instaUserName", "telegramUserName", "ytUserName", "link", "health", "partnershipStage", "category", "subCategory", "contractDuration", "volumeDip", "thisMonthGMV", "lastMonthGMV", "spfBioLink", "volumeStatus", "takeRate", "teamDetails", "lastContent", "nextContent", "onBoardingKit", "notes", "dob", "address", "partnerSourceType", "leadCreation", "assignedMembers", "reviewStatus", "reviewReason", "additionalNotes", "creatorName", "followers", "email", "phoneNumber", "monthlyEstimateBusiness", "referralLinkPercentage", "onBoardingReason", "acquisitionVertical", "acquisitionFunnel", "courseIntegration", "whatsAppGroup", "documents", "charges", "minTicket", "maxTicket"]
+  },
+  {
+    "collection": "PlatformPartnerLead",
+    "file": "models/PlatformPartnerLead.js",
+    "description": "Leads for platform partner onboarding",
+    "fields": ["userId", "partnerId", "Email", "PhoneNumber", "sourceType", "instaUserName", "telegramUserName", "ytUserName", "status"]
+  },
+  {
+    "collection": "PostsModel",
+    "file": "models/PostsModel.js",
+    "description": "Creator posts and content feed",
+    "fields": ["creatorId", "title", "content", "mediaUrls", "postType", "status", "views", "likes", "comments"]
+  },
+  {
+    "collection": "PremiumService",
+    "file": "models/PremiumService.js",
+    "description": "Premium locked content offerings in chat groups",
+    "fields": ["senderId", "creatorId", "messageText", "file", "lc", "status", "selling", "readByLength", "expirationTime", "premiumCost", "totalAmountEarned", "unlockedByUserCount", "unlockedByUserIds", "totalSalesCount", "heading", "showAfterExpiry", "platformFee", "deductFromCreator", "discounts", "genre", "donationPercentage", "promotionType", "promotionStartTime", "promotionEndTime", "flagLevel", "isTaxEnabled"]
+  },
+  {
+    "collection": "ProductAccess",
+    "file": "models/ProductAccess.js",
+    "description": "Product access tracking for buyers",
+    "fields": ["creatorId", "buyerId", "productId", "accessType"]
+  },
+  {
+    "collection": "Waitlist",
+    "file": "models/ProductWaitlist.js",
+    "description": "Product waitlist entries from interested users",
+    "fields": ["userId", "creatorId", "formData"]
+  },
+  {
+    "collection": "ProfileCoupons",
+    "file": "models/ProfileCoupons.js",
+    "description": "Discount coupons specific to super profiles",
+    "fields": ["users"]
+  },
+  {
+    "collection": "ProfilePlan",
+    "file": "models/ProfilePlans.js",
+    "description": "Super profile subscription plan definitions",
+    "fields": ["tierLabel", "tier", "planLabel", "plan", "subscriptionDays", "basePrice"]
+  },
+  {
+    "collection": "ProfileSubscription",
+    "file": "models/ProfileSubscription.js",
+    "description": "User super profile subscription records",
+    "fields": ["status", "queuedSub", "queuedSubscription", "queuedSubDays", "userId", "referral", "referralUser", "expiryDate", "renewedAt", "couponCode", "tier"]
+  },
+  {
+    "collection": "Project",
+    "file": "models/Projects.js",
+    "description": "Portfolio projects created by users",
+    "fields": ["creatorId", "creatorDisplayName", "creatorUsername", "createdType", "pdfLocation", "visibility", "ageModeration", "status", "title", "about", "categories", "tags", "coverImage", "backgroundColor", "sections", "contributors", "views", "likes", "likedUsers", "discussion"]
+  },
+  {
+    "collection": "QASubmission",
+    "file": "models/QASubmissionModel.js",
+    "description": "Quiz and assignment submissions with scores",
+    "fields": ["qaId", "userId", "lessonId", "correctAnswers", "wrongAnswers", "totalQuestions", "maxAttempts", "courseId", "submissionType", "attemptStatus", "quizSubmissions", "assignmentSubmissions", "timeTakenInSeconds", "attemptCount", "quizStartedAt", "quizEndingTime", "userSubmittedAt", "assignmentGrade"]
+  },
+  {
+    "collection": "Question",
+    "file": "models/QuestionModel.js",
+    "description": "Quiz questions with answer options",
+    "fields": ["quizId", "question", "questionType", "options", "correctAnswers", "explanation"]
+  },
+  {
+    "collection": "QuizAssignment",
+    "file": "models/QuizAssignmentModel.js",
+    "description": "Quiz and assignment configurations for courses",
+    "fields": ["qaType", "creatorId", "title", "description", "totalPassed", "totalFailed", "totalAttemptedUser", "passingGrade", "timeLimit", "allowRetake", "showSolution", "assignmentSubType", "attemptResults"]
+  },
+  {
+    "collection": "RatingsReview",
+    "file": "models/RatingsReview.js",
+    "description": "Ratings and reviews for products from buyers",
+    "fields": ["userId", "productType", "productId", "rating", "impressions", "review", "creatorReply", "pinned", "status", "metaData"]
+  },
+  {
+    "collection": "RecoManualDeduction",
+    "file": "models/RecoManualDeductionSchema.js",
+    "description": "Manual deductions from creator payouts for reconciliation",
+    "fields": ["creatorId", "payoutMemoIds", "amountDeducted", "deductionReason"]
+  },
+  {
+    "collection": "Report",
+    "file": "models/ReportModel.js",
+    "description": "User and content reports for moderation",
+    "fields": ["reportedUser", "reportedChannel", "reportedMessage", "reportedBy", "reportedOn", "message", "reportType"]
+  },
+  {
+    "collection": "SaaSAbandonedCart",
+    "file": "models/SaaSAbandonedCart.js",
+    "description": "Abandoned cart tracking for SaaS plan purchases",
+    "fields": ["buyerId", "creatorId", "productId", "memoId", "amount", "discountCode", "campaignName", "saasSource", "stage", "assignedPoc", "assignedAt", "referralUserId", "notes", "hasNotes", "lastSaasPurchaseAt", "abandonedAt"]
+  },
+  {
+    "collection": "SaaSCohortMetrics",
+    "file": "models/SaaSCohortMetrics.js",
+    "description": "SaaS user cohort analysis metrics",
+    "fields": ["status", "userId", "lastCancellationTime", "hasResubscribed", "lastReferenceId", "autoDMSentCount", "followersConvertedCount", "campaignName"]
+  },
+  {
+    "collection": "Segment",
+    "file": "models/Segments.js",
+    "description": "Audience segments for targeting campaigns",
+    "fields": ["name", "creatorId", "segmentType", "status", "filters", "variables", "totalMember", "useCount", "taskId", "lastResolvedAt", "updateRequired", "listSequence", "leadMagnetId"]
+  },
+  {
+    "collection": "Session",
+    "file": "models/SessionModel.js",
+    "description": "User authentication sessions",
+    "fields": ["userId", "tokenVersion"]
+  },
+  {
+    "collection": "SignupDomainTracker",
+    "file": "models/SignupDomainTracker.js",
+    "description": "Tracks signups by email domain per day",
+    "fields": ["domain", "date", "count", "emails", "ips"]
+  },
+  {
+    "collection": "StripeCustomer",
+    "file": "models/StripeCustomerModel.js",
+    "description": "Stripe customer mapping for international payments",
+    "fields": ["userId", "creatorId", "customerId", "creatorAccountId", "billingAddress"]
+  },
+  {
+    "collection": "Subscriber",
+    "file": "models/Subscribers.js",
+    "description": "Community and group subscribers with subscription details",
+    "fields": ["subscriptionType", "subscriptionPeriodType", "subscriptionFees", "details", "userId", "name", "email", "phoneNumber", "creatorId", "displayName", "status", "subscriptionRenewedAt", "subscriptionExpiredAt", "roomId", "trialTaken", "unreadMessagesCount", "notification", "pinnedRoom", "inviteLink", "whatsapp_conversation_id", "whatsapp_number", "used", "lastVisit", "fcmToken", "meetingLink", "discordVerificationKey", "totalRenewals", "totalAmountSpent", "subscriptions", "subscriptionsFilled", "ticketNumber", "joineeTelegramDetails", "externalGroupId", "discordSubscriberDetails", "isRegistrationQuestionsAnswered", "autopay"]
+  },
+  {
+    "collection": "Subscription",
+    "file": "models/Subscriptions.js",
+    "description": "User subscription records",
+    "fields": ["subscriptionType", "subscriptionPeriodType", "subscriptionFees", "details", "userId", "displayName", "username", "status", "subscriptionRenewedAt"]
+  },
+  {
+    "collection": "TelegramMessageMapping",
+    "file": "models/TelegramMessageMapping.js",
+    "description": "Mapping between Telegram source and target channel messages",
+    "fields": ["sourceChannelId", "targetChannelId", "sourceMessageId", "targetMessageId"]
+  },
+  {
+    "collection": "ThirdPartyServiceDeduction",
+    "file": "models/ThirdPartyServiceDeductions.js",
+    "description": "Deductions from creators for third-party services like Digio and PAN verification",
+    "fields": ["creatorId", "billingMonth", "digio", "pan", "subtotal", "gstRate", "gstAmount", "grandTotal", "deductedAmount", "remainingAmount", "status", "deductions", "invoiceNumber", "approvedAt", "approvedBy"]
+  },
+  {
+    "collection": "Users",
+    "file": "models/UserModel.js",
+    "description": "Core user and creator accounts with profiles, payment and KYC details",
+    "fields": ["googleId", "appleId", "zoomUserId", "zoomUserEmail", "verified", "Email", "NormalizedEmail", "EmailVerified", "PhoneNumber", "PhoneNumberVerified", "firstname", "lastname", "countryCode", "userReferralCode", "creatorReferralInviteCount", "creatorReferralInviteTimestamp", "referredBy", "creatorsReferred", "userJourney", "zoomTokenRefreshAt", "connectedWithZoom", "zoomAccessToken", "lsqLeadId", "zoomRefreshToken", "referralType", "referredToGroup", "RazorPayAccountId", "withdrawalType", "BankDetails", "bankAccounts", "ProfileSettings", "Badges", "countryRegion", "allowAffiliateCreation", "fcmToken", "address", "billingAddress", "supportContact", "supportEmail", "supportPhone", "customInvoiceData", "platformFee", "deductFromCreator", "RazorContactId", "telegramReference", "telegramIntegrations", "whatsappOptInDone", "affiliateEnabled", "kycDetails", "isNewKycFlowEnabled", "kycApproved", "flagged", "onboardedBy", "queryParams", "flagLevel", "isAudienceModalShown", "isAudienceTutorialModalShown", "isFollowerIntroductionModalShown", "isPaymentsWelcomeBannerShown", "onboardingDetails", "referalPartnerPercentage", "otherPaymentModes", "dynamicCharging", "location", "labels", "connectedUserIds", "discordSubscriberDetails", "isProductReviewRequired", "lastActiveOn", "withdrawlType", "certificatesAndLicenses", "isAutoSettlementFlowEnabled", "brandInfo", "aboutMe", "heardAboutUsFrom", "isBuyer", "isCreator", "defaultCurrency", "estimatedBusiness", "creatorGoals", "saasRestrictionDisabled", "upiAutopayEnabled", "upiAutopayMaxAmount", "upiAutopayPlatformFee", "hasChatGroups", "isGlobalCreator", "pingConfiguration", "zoomProLicenseStatus", "digioClientConfig", "subscriptionRequestStatus", "isSaasSubscriptionActive", "invoiceSequenceNumber", "invoiceSequenceNumberFy", "isCreatedAutoDmFromReferral", "autoDmPausedModalStatus", "isCashfreeMerchant"]
+  },
+  {
+    "collection": "UserActivityEvent",
+    "file": "models/UserActivityEvent.js",
+    "description": "Granular user activity tracking events",
+    "fields": ["userId", "isGlobalCreator", "isLegacyUser", "eventType", "metadata"]
+  },
+  {
+    "collection": "UserActivityMetricsBySignUpDate",
+    "file": "models/UserActivityMetricsBySignUpDate.js",
+    "description": "Aggregated user activity metrics grouped by signup date",
+    "fields": ["date", "global", "domestic"]
+  },
+  {
+    "collection": "UserActivityMetricsByUserId",
+    "file": "models/UserActivityMetricsByUserId.js",
+    "description": "Individual user activity milestones and metrics",
+    "fields": ["userId", "signupDate", "isGlobalCreator", "onboarding", "firstProductCreation", "firstProductSale", "interestToUpgrade", "freeTrialStart", "freeTrialCancel", "paidPlanUpgrade", "paidPlanCancel", "autoDMSentCount", "followersConvertedCount", "isPaidPlanRenewed", "utmStats", "isIGLinkedBeforeProductCreation", "isIGLinkedAfterProductCreation", "isAutoDMActivatedAfterIGLinked", "isIGConnected", "countryDetails", "campaignName", "accessedOMMCourse", "downloadedOMMResources", "completedOMMCourse"]
+  },
+  {
+    "collection": "UserAppSettings",
+    "file": "models/UserAppSettings.js",
+    "description": "User app feature visibility settings",
+    "fields": ["userId", "apps"]
+  },
+  {
+    "collection": "UserCalendars",
+    "file": "models/UserCalendar.js",
+    "description": "Connected calendars for scheduling (Google, Outlook)",
+    "fields": ["userId", "calendarType", "accessToken", "refreshToken", "primaryCalendarId", "calendarId", "summary"]
+  },
+  {
+    "collection": "UserIntegration",
+    "file": "models/UserIntegrations.js",
+    "description": "Third-party platform integrations (Kit, Klaviyo, webhooks)",
+    "fields": ["userId", "platform", "identifier", "identifierKey", "status", "metadata", "kitFormTriggers", "webhooks", "audienceListTriggers", "klaviyoTriggers", "isGlobalCreator"]
+  },
+  {
+    "collection": "UserNotificationSetting",
+    "file": "models/UserNotificationSettings.js",
+    "description": "User notification preferences and marketing consent",
+    "fields": ["userId", "notifyMeAbout", "notifyContactsAbout", "desktopNotifications", "marketingConsent"]
+  },
+  {
+    "collection": "VARoom",
+    "file": "models/vaRoom.js",
+    "description": "Virtual assistant rooms for live sessions",
+    "fields": ["Users", "channelName", "roomType", "Status", "ScheduleDate", "ScheduleStartTimeString", "ScheduleStartTime", "ScheduleDuration", "ExpiredTime", "Timeline"]
+  },
+  {
+    "collection": "Voucher",
+    "file": "models/Voucher.js",
+    "description": "Voucher codes and rewards for users",
+    "fields": ["name", "description", "status", "code", "cardHeading", "cardText", "conditionsHeading", "applyConditions", "redeemConditions", "reward", "expiration", "buttonText", "navigationProps"]
+  },
+  {
+    "collection": "WalletSnapshot",
+    "file": "models/WalletSnapshots.js",
+    "description": "Wallet state snapshots for audit trail",
+    "fields": ["walletSnapshotBefore", "walletSnapshotAfter", "walletId", "updateType", "memoId", "transactionAmount", "updatedWalletFields"]
+  },
+  {
+    "collection": "Agency",
+    "file": "models/AgencyDashboard/Agency.js",
+    "description": "Agency accounts for managing creator agencies",
+    "fields": ["name", "slug", "logo", "email", "phone", "countryCode", "address", "poc", "status", "isTest", "isBetaTester", "teamMemberCount", "activeClientCount", "inactiveClientCount", "disconnectedClientCount", "pendingInviteCount", "lastActiveAt"]
+  },
+  {
+    "collection": "AgencyCreator",
+    "file": "models/AgencyDashboard/AgencyCreators.js",
+    "description": "Creators linked to agencies with role-based permissions",
+    "fields": ["cosmofeedUserId", "agencyId", "invitationId", "permissions", "billingResponsibility", "managingSince", "lastActiveAt", "status"]
+  },
+  {
+    "collection": "AgencyInvitation",
+    "file": "models/AgencyDashboard/AgencyInvitation.js",
+    "description": "Invitations sent to creators to join an agency",
+    "fields": ["agencyId", "invitedEmail", "invitedByUserId", "invitedName", "status", "billingResponsibility", "customMessage", "invitationToken", "expiresAt", "respondedAt", "isExistingUser", "cosmofeedUserId"]
+  },
+  {
+    "collection": "AgencyReport",
+    "file": "models/AgencyDashboard/AgencyReport.js",
+    "description": "Agency performance reports for creators",
+    "fields": ["agencyId", "creatorId", "createdByUserId", "instagramUsername", "name", "templateId", "templateName", "dateRange", "format", "status", "pages", "fileUrl", "fileKey", "includeAISummary", "scheduleId", "recipients", "failureReason", "completedAt", "metricsSnapshot"]
+  },
+  {
+    "collection": "AgencyReportSchedule",
+    "file": "models/AgencyDashboard/AgencyReportSchedule.js",
+    "description": "Scheduled agency report configurations",
+    "fields": ["agencyId", "creatorId", "createdByUserId", "instagramUsername", "name", "templateId", "templateName", "frequency", "dayOfWeek", "time", "format", "includeAISummary", "recipients", "active", "lastRunAt", "lastRunStatus", "lastReportId", "nextRunAt"]
+  },
+  {
+    "collection": "AgencyUser",
+    "file": "models/AgencyDashboard/agencyUsers.js",
+    "description": "Users in the agency dashboard",
+    "fields": ["email", "firstName", "lastName", "username", "displayName", "profilePicture", "agencyId", "status", "lastActiveAt"]
+  },
+  {
+    "collection": "SavedText",
+    "file": "models/AgencyDashboard/SavedText.js",
+    "description": "Saved text templates for agency creators",
+    "fields": ["agencyId", "instagramAccountId", "label", "content", "createdBy"]
+  },
+  {
+    "collection": "ScheduledPost",
+    "file": "models/AgencyDashboard/ScheduledPost.js",
+    "description": "Posts scheduled for publishing via agency dashboard",
+    "fields": ["agencyId", "creatorId", "createdByUserId", "instagramAccountId", "instagramUsername", "postType", "caption", "mediaUrls", "thumbnailUrl", "scheduledAt", "status", "bullmqJobId", "statusHistory", "publishedAt", "failureReason", "instagramPostId"]
+  },
+  {
+    "collection": "AutoPaySubscribers",
+    "file": "models/AutoPay/AutoPaySubscribers.js",
+    "description": "Auto-pay subscription tracking for users via Stripe or Cashfree",
+    "fields": ["userId", "productId", "productType", "autoPayServiceProvider", "subscriptionStatus", "stripe", "cashfree", "data"]
+  },
+  {
+    "collection": "EventAttendees",
+    "file": "models/Events/EventAttendees.js",
+    "description": "Event attendees and their ticket information",
+    "fields": ["guestId", "userId", "eventId", "email", "eventType", "smsReminder", "emailReminder", "status", "ratingPromptClosed", "tickets"]
+  },
+  {
+    "collection": "EventFull",
+    "file": "models/Events/Events.js",
+    "description": "Full event model with tickets, sessions, geo-location and full configuration",
+    "fields": ["creatorId", "creatorDisplayName", "creatorUsername", "creatorProfilePic", "type", "userId", "status", "genre", "affiliateEnabled", "pricing", "discounts", "gmeetLink", "otherPlatformLink", "date", "views", "rules", "startTime", "duration", "costingType", "slotName", "globalTicketQuantity", "Details", "themeType", "image", "attendeesCount", "attendees", "tickets", "internationalPricingEnabled", "totalTicketsSold", "totalAmountEarned", "platformFee", "deductFromCreator", "flagged", "bannerVideo", "targetAudience", "mentorDetails", "highlights", "benefits", "testimonials", "addOnSale", "aboutMe", "faqs", "termsAndConditions", "refund", "privacyPolicy", "bumpOffer", "isSpecialEvent", "deliverables", "slug", "isTicketingEnabled", "venue", "coverUrl", "eventDuration", "timeZone", "globalPrice", "sessions", "videos", "geoAddress", "geoLatitude", "geoLongitude", "locationType", "eventName", "recordEvent", "eventFrequency", "eventType", "eventLanguage", "typeOfEvent", "selling", "isActive", "isRegistrationClosed", "eventEmail", "eventRsvpApproval", "emailNotification", "eventDescription", "zoomCreationMethod", "publicUrl", "attendeeLimit", "zoomDetails", "guestList", "enableSeparateSession", "enableCommunity", "offer", "gstRequired", "taxConfiguration", "checkoutExperience", "questions", "emailContent", "redirectUrl", "eventCategory", "connectedEventIds", "isTaxEnabled", "themeStyle", "automationId", "ctaText"]
+  },
+  {
+    "collection": "Guest",
+    "file": "models/Events/Guest.js",
+    "description": "Event guests for invitations",
+    "fields": ["email", "name", "personalizedMessage", "invitedAt", "eventId", "inviteAccepted", "status", "registeredAt", "invites"]
+  },
+  {
+    "collection": "NotifyEvent",
+    "file": "models/Events/NotifyEvent.js",
+    "description": "Notifications for upcoming events",
+    "fields": ["userId", "name", "email", "message"]
+  },
+  {
+    "collection": "IDApprovals",
+    "file": "models/InternalDashboard/IDApprovals.js",
+    "description": "Internal dashboard approval records",
+    "fields": ["documentId", "approverId", "notes", "status"]
+  },
+  {
+    "collection": "IDAssignedCreatorsActions",
+    "file": "models/InternalDashboard/IDAssignedCreatorsActionLogs.js",
+    "description": "Action logs for assigned creators in internal dashboard",
+    "fields": ["creatorId", "assignedTo", "assignBy", "action", "actionConfirmationStatus", "notes", "addressedBySupport", "supportNotes", "reachoutChannel", "actionTeam", "followUpDate", "otherAccountIds", "flagAccount", "flagLevel", "continuationOffer"]
+  },
+  {
+    "collection": "IDAssignmentsLogs",
+    "file": "models/InternalDashboard/IDAssignmentsLogs.js",
+    "description": "Creator assignment logs in internal dashboard",
+    "fields": ["creatorId", "assignedTo", "assignedBy"]
+  },
+  {
+    "collection": "IDAudit",
+    "file": "models/InternalDashboard/IDAudit.js",
+    "description": "Audit logs for internal dashboard operations",
+    "fields": ["identifier", "data", "docId", "creatorId", "memberId", "notes", "manager"]
+  },
+  {
+    "collection": "IDInternalLead",
+    "file": "models/InternalDashboard/IDInternalLeads.js",
+    "description": "Internal leads tracked in the internal dashboard",
+    "fields": ["userId", "Email", "PhoneNumber", "firstName", "lastName", "whatsappNumber", "website", "socialLinks", "followers", "city", "state", "country", "leadSource", "isAssigned", "leadStage", "leadOnboardingDetails", "isRequestPending", "followUpDetails", "transferDetails", "assignmentDetails", "note"]
+  },
+  {
+    "collection": "IDOnboardingDetails",
+    "file": "models/InternalDashboard/IDOnboardingDetails.js",
+    "description": "Onboarding details for creators managed by internal team",
+    "fields": ["creatorName", "onboardingReason", "creatorId", "team", "category", "commissionCharges", "referralPercentage", "serviceLink", "userProfile", "featureType", "createdBy", "managedBy", "socialProfiles", "onBoardingDate", "acquisitionVertical", "acquisitionFunnel", "isISTLead", "courseIntegration", "whatsAppGroup", "documents", "notes", "latestReport", "status", "linkCreatorEmailPhone", "linkCreatorId", "minimumTicketSize", "maximumTicketSize", "creatorActivationMilestone", "finalOnboardingData"]
+  },
+  {
+    "collection": "IDPlatformFeeApproval",
+    "file": "models/InternalDashboard/IDPlatformFeeApproval.js",
+    "description": "Platform fee change approvals in internal dashboard",
+    "fields": ["userId", "dynamicCharging", "documentId", "platformFee", "npmComission", "note", "userName", "productType", "createdBy", "status"]
+  },
+  {
+    "collection": "IDProductLog",
+    "file": "models/InternalDashboard/IDProductLog.js",
+    "description": "Product activity logs in internal dashboard",
+    "fields": ["creatorId", "productId", "status", "productType"]
+  },
+  {
+    "collection": "IDRequest",
+    "file": "models/InternalDashboard/IDRequest.js",
+    "description": "Support and transfer requests in internal dashboard",
+    "fields": ["leadId", "userId", "request", "requesTransfer", "source", "isAssigned", "reachoutChannel", "action", "followUpDetails", "note", "assignedMember"]
+  },
+  {
+    "collection": "IDReview",
+    "file": "models/InternalDashboard/IDReview.js",
+    "description": "Internal reviews for users (KYC, bank, etc.)",
+    "fields": ["userId", "status", "reviewType", "data", "primaryBankId", "reviewedBy", "reachedOutBy"]
+  },
+  {
+    "collection": "IDRoles",
+    "file": "models/InternalDashboard/IDRoles.js",
+    "description": "Role definitions and permissions for internal dashboard",
+    "fields": ["rolename", "permissionsAccessible"]
+  },
+  {
+    "collection": "IDSMMLead",
+    "file": "models/InternalDashboard/IDSMMLeads.js",
+    "description": "Social media marketing leads in internal dashboard",
+    "fields": ["userId", "assignedTo", "assignedBy", "assignedAt", "stage", "notes", "activityLog", "isProfessionalEmail", "isIndian", "totalFollowers", "activeIgCount", "totalIgCount"]
+  },
+  {
+    "collection": "IDTabPermissionRequests",
+    "file": "models/InternalDashboard/IDTabPermissionRequests.js",
+    "description": "Tab permission requests from internal dashboard users",
+    "fields": ["userId", "requestedTabs", "metadata"]
+  },
+  {
+    "collection": "IDTeams",
+    "file": "models/InternalDashboard/IDTeams.js",
+    "description": "Team structure for internal dashboard",
+    "fields": ["teamName", "teamHeadId", "teamManagerId", "teamApprovers", "teamMemberIds", "teamLeaderId", "subTeamIds"]
+  },
+  {
+    "collection": "IDTicket",
+    "file": "models/InternalDashboard/IDTickets.js",
+    "description": "Support tickets in internal dashboard",
+    "fields": ["openedBy", "reopenedBy", "reviewedBy", "assignee", "isReopened", "status", "priorityLevel", "data", "reviewerNotes"]
+  },
+  {
+    "collection": "IDUsers",
+    "file": "models/InternalDashboard/IDUsers.js",
+    "description": "Internal dashboard team member accounts",
+    "fields": ["firstName", "lastName", "roles", "permissions", "teamIds", "username", "status", "password", "email", "isEmailVarified", "slackWebhook", "leadsAssigned", "sessions"]
+  },
+  {
+    "collection": "ImpersonationSession",
+    "file": "models/InternalDashboard/ImpersonationSession.js",
+    "description": "Admin impersonation sessions for customer support",
+    "fields": ["adminUserId", "userId", "startedAt", "endedAt", "expiresAt", "isActive", "ip", "userAgent", "metadata"]
+  },
+  {
+    "collection": "PocCreatorMonthlyMetrics",
+    "file": "models/InternalDashboard/PocCreatorMonthlyMetrics.js",
+    "description": "Monthly GMV and performance metrics per creator per POC",
+    "fields": ["creatorId", "pocId", "month", "gmv", "platformFee", "txnCount", "creatorUsername", "creatorName", "creatorCreatedAt", "onboardingDate", "teamName", "leadStage", "onboardingNotes", "category"]
+  },
+  {
+    "collection": "ReferrerAnalytics",
+    "file": "models/InternalDashboard/ReferrerAnalytics.js",
+    "description": "Analytics and metrics for referrers",
+    "fields": ["referrerId", "username", "name", "isGlobalCreator", "referrerSignupDate", "totalReferralCount", "paidReferralCount", "freeReferralCount", "conversionPercentage", "firstReferralDate", "lastReferralDate", "activeReferralCount", "churnedReferralCount", "activePercentage", "lastAggregatedAt"]
+  },
+  {
+    "collection": "MarketPlaceAdmin",
+    "file": "models/MarketPlaceDashboard/MarkeplaceAdmin.js",
+    "description": "Marketplace administrator accounts",
+    "fields": ["firstName", "lastName", "marketplaceType", "email", "status", "password", "tokenVersion", "sessions", "cosmofeedUserId"]
+  },
+  {
+    "collection": "MarketPlacePaymentItem",
+    "file": "models/MarketPlaceDashboard/MarketPlacePaymentItems.js",
+    "description": "Payment items for marketplace transactions",
+    "fields": ["userId", "amount", "currency", "memoId", "settlementStatus", "settlementDetails"]
+  },
+  {
+    "collection": "MarketPlaceWallet",
+    "file": "models/MarketPlaceDashboard/MarketPlaceWallet.js",
+    "description": "Wallet balances for marketplace users",
+    "fields": ["userId", "withdrawableBalance", "totalEarnings", "totalWithdrawals", "totalRefundedAmount", "totalDisputeAmount"]
+  },
+  {
+    "collection": "AffiliateAssociation",
+    "file": "models/Muneem/AffiliateAssociation.js",
+    "description": "Association between affiliates and products with commission rates",
+    "fields": ["affiliateStake", "purchaserDiscount", "isPurchaseRequired", "purchaseAffiliateStake", "allowAffiliateMargin", "maxAffiliateMarginPercentage", "productType", "productId", "validTill", "creatorId", "version"]
+  },
+  {
+    "collection": "AffiliateLinkClick",
+    "file": "models/Muneem/AffiliateLinkClicks.js",
+    "description": "Tracking clicks on affiliate links",
+    "fields": ["code", "source", "productId", "productType"]
+  },
+  {
+    "collection": "AffiliateProducts",
+    "file": "models/Muneem/AffiliateProducts.js",
+    "description": "Products available for affiliate promotion with commission details",
+    "fields": ["status", "affiliateStake", "purchaseAffiliateStake", "isPurchaseRequired", "allowAffiliateMargin", "trending", "productPrice", "productPlans", "productDescription", "subscriptionPlans", "bundledProducts", "mentors", "isCosmofeedOfficial", "purchaseCommissionRate", "commissionRate", "productType", "productId", "creatorId", "productPhoto", "previewVideo", "productTitle", "categories", "creatorPhoto", "creatorDisplayName", "isBundled", "bundleId", "gstRequired", "faqs"]
+  },
+  {
+    "collection": "AffiliateSalesSummary",
+    "file": "models/Muneem/AffiliateSalesSummary.js",
+    "description": "Summary of affiliate sales per product and affiliate",
+    "fields": ["code", "associationVersion", "affiliateUserId", "productType", "productTitle", "productPhoto", "creatorId", "productId", "totalClicks", "totalSales", "totalEarnings", "categories", "isMarginSetByAffiliate", "affiliateMargin", "marginType", "discounts"]
+  },
+  {
+    "collection": "AffiliationCodeVersionLabels",
+    "file": "models/Muneem/AffiliationCodeVersionLabels.js",
+    "description": "Version labels for affiliate codes",
+    "fields": ["affiliateRef", "productId", "versionNumber"]
+  },
+  {
+    "collection": "CommunityNotification",
+    "file": "models/Muneem/CommunityNotification.js",
+    "description": "Community referral notifications tracking",
+    "fields": ["notificationsSent", "referrerId", "userId", "lastNotificationAt"]
+  },
+  {
+    "collection": "Concession",
+    "file": "models/Muneem/Concession.js",
+    "description": "Concession and discount codes with applicability rules",
+    "fields": ["code", "concessionDetails", "version", "Applicability", "validTill"]
+  },
+  {
+    "collection": "ConcessionCodeConsumptionSummary",
+    "file": "models/Muneem/ConcessionCodeConsumptionSummary.js",
+    "description": "Summary of concession code usage counts",
+    "fields": ["code", "totalConsumptions", "concesionRef"]
+  },
+  {
+    "collection": "ConcessionCodeVersionLabels",
+    "file": "models/Muneem/ConcessionCodeVersionLabels.js",
+    "description": "Version labels for concession codes",
+    "fields": ["code", "productId", "concesionRef", "status", "version"]
+  },
+  {
+    "collection": "ConcessionUsage",
+    "file": "models/Muneem/ConcessionUsage.js",
+    "description": "Individual usage records for concessions",
+    "fields": ["concessionId", "concessionVersion", "usedBy", "usedOn"]
+  },
+  {
+    "collection": "Conversion",
+    "file": "models/Muneem/Conversions.js",
+    "description": "Conversion tracking from referrals and affiliates",
+    "fields": ["conversionType", "source", "code", "affiliateSale", "usedBy", "referredBy"]
+  },
+  {
+    "collection": "CreatorNotification",
+    "file": "models/Muneem/CreatorNotification.js",
+    "description": "Referral notifications for creators",
+    "fields": ["notificationsSent", "referrerId", "creatorId", "lastNotificationAt"]
+  },
+  {
+    "collection": "Disputes",
+    "file": "models/Muneem/Disputes.js",
+    "description": "Chargeback and payment dispute records",
+    "fields": ["memoId", "userId", "creatorId", "status", "paymentId", "disputeId", "initiatedAt", "orderId", "chargeAmount", "recoveredAmount", "disputeDetails", "charges", "disputeHandling", "otherAccountHandling", "gateway", "gatewayCaseId", "gatewayOrderId", "gatewayStatus", "disputeType", "disputeSource", "disputeLevel", "reasonCode", "reasonDescription", "respondByDate", "resolvedAt", "customerDetails", "statusHistory", "rawWebhookData", "notified", "notifiedAt"]
+  },
+  {
+    "collection": "Memo",
+    "file": "models/Muneem/Memo.js",
+    "description": "Financial transaction memo records linking purchases, payouts and refunds",
+    "fields": ["purchase", "payout", "reward", "refunds", "paymentError", "refunded", "memoType", "amountPaid", "payoutAmount", "amountPaidInCurrency", "conversionRate", "gstAmount", "paymentProvider", "paymentSettings", "totalRefundCharges", "totalRefundableAmount", "totalRefundAmount", "productRefundCharges", "platformFeeAmount", "platformFee", "discountAmount", "currency", "processingMetadata", "refundMetadata", "status", "refundStatus", "disputeStatus", "payments", "source", "gatewayDetails", "disputeId", "invoiceId", "billingInvoiceCount", "settlements", "settlementStatus"]
+  },
+  {
+    "collection": "PaymentEntity",
+    "file": "models/Muneem/PaymentEntity.js",
+    "description": "Payment entities such as wallets and bank accounts",
+    "fields": ["entityType", "userId"]
+  },
+  {
+    "collection": "PaymentItem",
+    "file": "models/Muneem/PaymentItem.js",
+    "description": "Individual payment items linking source and destination",
+    "fields": ["source", "destination", "amount", "currency", "memo", "paymentData", "rationale", "settlementStatus", "settlementDetails"]
+  },
+  {
+    "collection": "Referral",
+    "file": "models/Muneem/Referral.js",
+    "description": "Referral codes and their configuration",
+    "fields": ["code", "consumptionCount", "perPurchaseCommissionEnabled", "purchaseCommissionRate", "status", "usageLimit", "eligibility", "userId"]
+  },
+  {
+    "collection": "ReferralConsumption",
+    "file": "models/Muneem/ReferralConsumption.js",
+    "description": "Referral code consumption tracking",
+    "fields": ["referralId", "usedBy"]
+  },
+  {
+    "collection": "ReferralLinkClick",
+    "file": "models/Muneem/ReferralLinkClicks.js",
+    "description": "Tracking clicks on referral links",
+    "fields": ["code", "source", "referralType"]
+  },
+  {
+    "collection": "Refunds",
+    "file": "models/Muneem/Refunds.js",
+    "description": "Refund requests and processing records",
+    "fields": ["memoId", "chatGroupId", "userId", "creatorId", "request", "status", "initiatedAt", "processedAt", "failedAt", "paymentProvider", "refundType", "refundReceipt", "instantRefundChargesTotal", "instantRefundBaseCharge", "instantRefundGst", "gateWayCharges", "refundCharges", "refundAmount", "refundId", "refundDetails", "partialRefund", "platformFeeRefunded", "totalRefundCharges", "refundCharged", "chargedAmount", "creatorReferral", "refundDeducted", "settlementMemoId"]
+  },
+  {
+    "collection": "Wallet",
+    "file": "models/Muneem/Wallet.js",
+    "description": "Creator wallet with balance, earnings and settlement tracking",
+    "fields": ["user", "creditBalance", "withdrawableBalance", "milestones", "totalEarnings", "totalWithdrawals", "totalRefundedAmount", "totalSpending", "earningTypeDistribution", "rewards", "vouchers", "disputes", "disputeDeducted", "creatorReferralRefunds", "minimumWalletBalanceToMaintain", "amountOnHold", "amountAvailableForSettlement", "amountInPendingSettlement", "amountUnderProcessing", "oldFlowAmountAvailableForSettlement"]
+  },
+  {
+    "collection": "AnalyticsRecords",
+    "file": "models/Profile/AnalyticsRecords.js",
+    "description": "Profile analytics records aggregated over time",
+    "fields": ["userId", "date", "views", "clicks", "earnings", "followers", "profileViews"]
+  },
+  {
+    "collection": "BankAccounts",
+    "file": "models/Profile/BankAccount.js",
+    "description": "User bank account and UPI details for payouts",
+    "fields": ["userId", "upi", "bank", "isBlocked"]
+  },
+  {
+    "collection": "block",
+    "file": "models/Profile/Block.js",
+    "description": "Content blocks for super profile pages",
+    "fields": ["status", "highlighted", "creator", "title", "description", "URL", "embedURL", "source", "cta", "blockType", "prioritize", "scheduling", "blockOptions", "lockSettings", "linkPreview", "uniqueString", "hasEnabledCarouselPrice", "blockLayoutId", "automationId", "carouselSubBlocks"]
+  },
+  {
+    "collection": "profile",
+    "file": "models/Profile/Profile.js",
+    "description": "User super profile configuration with themes, blocks and settings",
+    "fields": ["user", "referredBy", "subscription", "firstname", "lastname", "username", "displayName", "tier", "bio", "category", "categoryGroup", "builderSettings", "profilePicture", "hideCreateProfilePrompt", "buttonSelected", "buttonEnabled", "buttonScheduling", "buttonHighlightSettings", "hireSetting", "sessionSetting", "workSetting", "quoteSetting", "subscribeSetting", "joinMyCommunityChannels", "oneOnOneSettings", "highlightsEnabled", "highlights", "socialsEnabled", "socialsPosition", "socialConnects", "shownAffiliateVideo", "blocks", "usingDefaultTheme", "appliedTheme", "appliedThemeType", "settings", "migrationSource", "migratedAt", "isProGivenByMigration", "isProUpgradeShown", "isMigrationBannerShown", "showFirstTime", "notShownFreeProBanner", "freeTrialExipryBannerShown", "verified", "followEnabled", "followSettings", "totalFollowerCount", "flagLevel", "storeTheme", "onboardingStep"]
+  },
+  {
+    "collection": "ProfileUpdationLogs",
+    "file": "models/Profile/ProfileUpdationLogs.js",
+    "description": "Logs of profile field updates",
+    "fields": ["updateType", "data", "reason", "userId"]
+  },
+  {
+    "collection": "Theme",
+    "file": "models/Profile/Themes.js",
+    "description": "Super profile themes with styling and pricing",
+    "fields": ["isPremium", "title", "themeType", "pricing", "previewURL", "shareEnabled", "totalEarnings", "purchasedByUsers", "purchasedUsersCount", "creator", "background", "blocks", "socialIcons", "fonts", "primaryButton"]
+  },
+  {
+    "collection": "UserAudit",
+    "file": "models/Profile/UserAudit.js",
+    "description": "Comprehensive audit trail for user activity, earnings and product metrics",
+    "fields": ["userId", "walletId", "profileId", "firstPaymentDate", "lastPaymentDate", "firstPayoutDate", "lastPayoutDate", "isGlobalCreator", "currentAssignedCSM", "currentAssignedRBDA", "totalAmountTransacted", "totalTransactions", "totalPayouts", "flagLevel", "earningMilestones", "razorpayCost", "PlatformFee", "productWiseEarning", "platformFeeAudit", "paymentModeBreakup", "referralEarning", "hasSetupBookings", "superLinksCount", "disputeMemoIds", "refundedMemoIds", "onHoldMemoIds", "totalRefundedAmount", "totalDisputedAmount", "paymentPages", "events", "lockedMessages", "courses", "integratedGroups", "paidGroups", "leadForms", "autoDMs", "firstProductCreatedAt", "backfillV1", "assignmentDetails", "socialLinks", "cstNote", "onboardingDetails", "userJourney", "saasRestrictionDisabled", "flagged", "isCreator", "successfulSalesBy", "lastMonthEarningDetails", "lastThirtyDaysEarning", "kycApproved", "autoDMSentCount", "followersConvertedCount", "acquisitionDetails", "paymentVerified", "isInstaConnected", "igAccountsConnectedCount", "hasUsedFollowFeature", "creatorSignUpDate", "saasDetails", "aiScoring"]
+  },
+  {
+    "collection": "weekelyReferralLeaderBoard",
+    "file": "models/Profile/WeekelyReferralLeaderBoard.js",
+    "description": "Weekly referral leaderboard with prizes and participants",
+    "fields": ["startTime", "endTime", "rankingImage", "prizesImage", "participants"]
+  },
+  {
+    "collection": "CosmoPlans",
+    "file": "models/Saas/CosmoPlans.js",
+    "description": "SaaS platform plan definitions with features and pricing",
+    "fields": ["name", "description", "features", "extraFeaturesHeader", "extraFeatures", "pricing", "discounts", "inputFields", "trialPeriodDays", "categories", "supportedLanguages", "demoUrl", "documentationUrl", "gstRequired", "globalPlanData", "actionableItems"]
+  },
+  {
+    "collection": "cosmosubscribers",
+    "file": "models/Saas/CosmoSubscribers.js",
+    "description": "SaaS plan subscribers with subscription history",
+    "fields": ["userId", "activeSubscriptionId", "subscriptionRenewedAt", "subscriptionExpiredAt", "status", "subscriptions", "hasUsed100PercDiscountCode", "hasUsedOneMonthExtension", "cancellationDiscount"]
+  },
+  {
+    "collection": "SubscriptionCohort",
+    "file": "models/Subscription/SubscriptionCohort.js",
+    "description": "Subscription cohort analysis metrics per product and plan",
+    "fields": ["creatorId", "productType", "productId", "planId", "planName", "cohortDate", "currency", "cohortSize", "initialMrr", "totalRevenue", "cancellations", "reactivations"]
+  },
+  {
+    "collection": "SubscriptionDailyMetric",
+    "file": "models/Subscription/SubscriptionDailyMetric.js",
+    "description": "Daily subscription metrics including MRR and churn",
+    "fields": ["creatorId", "productType", "productId", "planId", "planName", "date", "currency", "newSubscribers", "renewals", "cancellations", "reactivations", "mrrNew", "mrrExpansion", "mrrContraction", "mrrChurn", "mrrReactivation", "revenue", "revenueFromNew", "revenueFromRenewals", "failedPayments", "recoveredPayments"]
+  },
+  {
+    "collection": "SubscriptionSnapshot",
+    "file": "models/Subscription/SubscriptionSnapshot.js",
+    "description": "Point-in-time snapshot of subscription totals and MRR",
+    "fields": ["creatorId", "productType", "productId", "currency", "totalSubscribers", "totalActive", "totalCancelled", "mrr", "planBreakdown"]
+  },
+  {
+    "collection": "SuperCoins",
+    "file": "models/SuperCoins/SuperCoins.js",
+    "description": "Super Coins balance tracking per user",
+    "fields": ["userId", "balanceCredit", "totalSuperCoinsCollected", "totalSuperCoinsConsumed", "lastTopUpDate", "lastTopUpCredit"]
+  },
+  {
+    "collection": "SuperCoinsLedger",
+    "file": "models/SuperCoins/SuperCoinsLedger.js",
+    "description": "Super Coins transaction ledger with credit and deduction records",
+    "fields": ["ledgerType", "credit", "deductedFor", "memoId", "transactionDetails", "userId", "metadata"]
+  }
+]
